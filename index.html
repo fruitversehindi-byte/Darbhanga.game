@@ -1,3 +1,4 @@
+```html
 
 <!DOCTYPE html>
 <html lang="hi">
@@ -32,7 +33,7 @@
       position: fixed; inset: 0; z-index: 50;
       background: linear-gradient(155deg, rgba(15,23,42,0.89), rgba(127,29,29,0.85));
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 14px; text-align: center; color: #fff; backdrop-filter: blur(5px);
+      padding: 58px 14px 14px; text-align: center; color: #fff; backdrop-filter: blur(5px);
       overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .side-modal .bag-panel { max-height: 88vh; overflow-y: auto; }
@@ -86,6 +87,146 @@
       background: rgba(0,0,0,0.45); padding: 10px 14px; border-radius: 12px; max-width: 410px; line-height: 1.5;
     }
 
+    /* Start Screen Top Bar (Feedback Left + Help Right) & Bottom Trial Banner */
+    .start-top-bar {
+      position: fixed; top: 12px; left: 14px; right: 14px; z-index: 56;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      pointer-events: none;
+    }
+    .start-top-btn {
+      pointer-events: auto; border-radius: 999px; padding: 8px 15px;
+      font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 6px; transition: transform 0.14s, filter 0.14s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.42); backdrop-filter: blur(8px);
+    }
+    .start-top-btn:active { transform: scale(0.94); }
+    .start-feedback-btn {
+      background: linear-gradient(135deg, rgba(245,158,11,0.95), rgba(217,119,6,0.95));
+      color: #111827; border: 1.5px solid #fef08a;
+    }
+    .start-help-btn {
+      background: linear-gradient(135deg, rgba(14,165,233,0.95), rgba(37,99,235,0.95));
+      color: #ffffff; border: 1.5px solid #bae6fd;
+    }
+    .trial-footer {
+      margin-top: 12px; padding: 8px 14px; border-radius: 12px; max-width: 460px; width: 100%;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a; font-size: 11.5px; line-height: 1.45; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    .trial-footer strong { color: #ffffff; }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #start-screen { padding-top: 48px !important; }
+      .start-top-bar { top: 8px; left: 10px; right: 10px; }
+      .start-top-btn { padding: 6px 12px; font-size: 12px; }
+      .trial-footer { margin-top: 6px; padding: 5px 12px; font-size: 10.5px; max-width: 660px; }
+    }
+
+    /* Help & Feedback Modals */
+    .sf-modal-backdrop {
+      position: fixed; inset: 0; z-index: 120; display: none;
+      align-items: center; justify-content: center; padding: 14px;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+    }
+    .sf-modal-backdrop.open { display: flex; }
+    .sf-modal-card {
+      width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto;
+      background: linear-gradient(160deg, #0f172a, #1e293b);
+      border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 18px;
+      padding: 18px 16px; color: #f8fafc; text-align: left;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
+    .sf-modal-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+    }
+    .sf-modal-head h2 { font-size: 18px; font-weight: 900; color: #fef08a; margin: 0; }
+    .sf-close-x {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .sf-sub { font-size: 12px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.45; }
+    .sf-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .sf-chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.07); color: #e2e8f0;
+      border: 1.5px solid rgba(148,163,184,0.35); cursor: pointer; transition: all 0.14s;
+    }
+    .sf-chip.active {
+      background: rgba(250,204,21,0.22); color: #fef08a; border-color: #facc15;
+    }
+    .sf-stars { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .sf-star {
+      font-size: 26px; background: none; border: none; cursor: pointer;
+      filter: grayscale(1) opacity(0.45); transition: transform 0.12s, filter 0.12s;
+    }
+    .sf-star.lit { filter: none; transform: scale(1.1); }
+    .sf-textarea {
+      width: 100%; min-height: 86px; border-radius: 12px; padding: 10px 12px;
+      border: 1.5px solid rgba(148,163,184,0.38); background: rgba(2,6,23,0.72);
+      color: #fff; font-size: 13px; font-family: inherit; resize: vertical; outline: none;
+      margin-bottom: 12px; user-select: text; -webkit-user-select: text;
+    }
+    .sf-textarea:focus { border-color: #facc15; }
+    .sf-submit-btn {
+      width: 100%; padding: 11px 16px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #22c55e, #15803d); color: #fff;
+      font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(22,163,74,0.38);
+    }
+    .sf-submit-btn:active { transform: scale(0.97); }
+    .sf-status-box {
+      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 12px;
+      background: rgba(22,163,74,0.18); border: 1px solid rgba(74,222,128,0.5);
+      color: #dcfce7; font-size: 12.5px; line-height: 1.45;
+    }
+    .sf-dm-btn {
+      display: inline-block; margin-top: 8px; width: 100%; text-align: center;
+      padding: 9px 12px; border-radius: 10px; text-decoration: none;
+      background: linear-gradient(135deg, #ec4899, #9333ea); color: #fff;
+      font-size: 12.5px; font-weight: 800;
+    }
+
+    /* Fullscreen Interactive Theater Overlay (Taramandal Dome & Cinema Halls) */
+    #theater-overlay {
+      position: fixed; inset: 0; z-index: 140; display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      background: #020617; color: #fff;
+    }
+    #theater-overlay.open { display: flex; }
+    #theater-canvas {
+      width: 100%; height: 100%; display: block;
+    }
+    .theater-hud-top {
+      position: fixed; top: 12px; left: 14px; right: 14px; z-index: 145;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      pointer-events: none;
+    }
+    .theater-badge {
+      background: rgba(15,23,42,0.85); border: 1.5px solid rgba(250,204,21,0.65);
+      color: #fef08a; padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 900; backdrop-filter: blur(6px);
+    }
+    .theater-timer {
+      background: rgba(15,23,42,0.85); border: 1.5px solid rgba(56,189,248,0.65);
+      color: #bae6fd; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+    }
+    .theater-caption {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 145;
+      background: rgba(2,6,23,0.86); border: 1px solid rgba(250,204,21,0.45);
+      color: #f8fafc; padding: 8px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; text-align: center; max-width: 90vw;
+      pointer-events: none;
+    }
+    #theater-exit-btn {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 146;
+      padding: 11px 24px; border-radius: 999px; border: 2px solid #fef08a;
+      background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff;
+      font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(239,68,68,0.5); display: none;
+    }
+    #theater-exit-btn:active { transform: translateX(-50%) scale(0.95); }
+
     /* HUD */
     #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
     .hud-top {
@@ -116,9 +257,10 @@
     .hud-pill.phone-pill { background: linear-gradient(135deg, #059669, #047857); border-color: #6ee7b7; }
 
     .stats-box {
-      background: rgba(15,23,42,0.86); border: 1.5px solid rgba(253,224,71,0.38);
-      border-radius: 12px; padding: 6px 10px; text-align: right; color: #fff;
-      min-width: 104px; backdrop-filter: blur(4px);
+      background: rgba(15,23,42,0.9); border: 1.5px solid rgba(253,224,71,0.48);
+      border-radius: 12px; padding: 5px 9px; text-align: right; color: #fff;
+      min-width: 92px; max-width: 124px; backdrop-filter: blur(4px);
+      position: relative; z-index: 49; flex-shrink: 0;
     }
     .money-text { font-size: 15.5px; font-weight: 900; color: #fde047; line-height: 1.1; }
     .hp-bar-bg { width: 100%; height: 7px; background: rgba(255,255,255,0.2); border-radius: 99px; margin-top: 4px; overflow: hidden; }
@@ -135,13 +277,14 @@
     }
     #toast.show { opacity: 1; }
     #top-hp-strip {
-      position: fixed; top: 8px; left: 50%; transform: translateX(-50%);
-      width: 170px; z-index: 46; pointer-events: none;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      position: fixed; top: 6px; left: 48%; transform: translateX(-50%);
+      width: clamp(112px, 29vw, 165px); z-index: 46; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .top-hp-label {
-      font-size: 10px; font-weight: 800; color: #fef08a;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.9); letter-spacing: 0.4px;
+      font-size: 9.5px; font-weight: 800; color: #fef08a;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9); letter-spacing: 0.2px;
+      white-space: nowrap;
     }
     .top-hp-track {
       width: 100%; height: 7px; border-radius: 999px;
@@ -243,10 +386,10 @@
       width: 92px !important; height: 92px !important;
     }
     body.hud-landscape #top-hp-strip {
-      top: 6px; width: 220px;
+      top: 6px; left: 50%; width: 185px;
     }
     body.hud-landscape .top-buttons {
-      margin-top: 22px !important;
+      margin-top: 24px !important;
     }
     body.hud-landscape .stats-box {
       padding: 5px 10px; min-width: 112px;
@@ -288,7 +431,7 @@
     }
     @media (orientation: landscape) and (max-height: 540px) {
       #minimap { width: 88px !important; height: 88px !important; }
-      #top-hp-strip { top: 5px; width: 210px; }
+      #top-hp-strip { top: 5px; left: 50%; width: 180px; }
       .hud-bottom { padding: 0 24px 12px 24px; }
       #joystick-zone { width: 116px; height: 116px; }
       #walk-action-grid .ctrl-btn { width: 64px; height: 64px; }
@@ -606,6 +749,10 @@
 
   <!-- Welcome Onboarding Screen (Name -> Auto Manzil, Gender, Religion) -->
   <div id="start-screen">
+    <div class="start-top-bar">
+      <button id="open-feedback-btn" class="start-top-btn start-feedback-btn" type="button">💬 Feedback</button>
+      <button id="open-help-btn" class="start-top-btn start-help-btn" type="button">❓ Help</button>
+    </div>
     <div class="title-badge">MADE BY @DARBHANGA.GAME</div>
     <h1>DARBHANGA.GAME</h1>
     <a class="insta-follow-pill" href="https://www.instagram.com/darbhanga.game/" target="_blank" rel="noopener">📸 Follow @darbhanga.game • Official 3D Game</a>
@@ -633,6 +780,67 @@
       </div>
       <button id="play-btn" type="button" style="width:100%;margin-top:4px;">CONTINUE &amp; START ▶</button>
     </div>
+    <div class="trial-footer">⚠️ Yeh abhi <strong>Trial Version</strong> hai — aap log iska <strong>Feedback</strong> zaroor dijiyega! 🙏</div>
+  </div>
+
+  <!-- Help / Problem Report Modal -->
+  <div id="help-modal" class="sf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="sf-modal-card">
+      <div class="sf-modal-head">
+        <h2 id="help-modal-title">❓ Help &amp; Kami Batayein</h2>
+        <button type="button" class="sf-close-x" id="close-help-modal">✕</button>
+      </div>
+      <div class="sf-sub">Game mein jo bhi kami ya problem dikh rahi hai, niche option chunein aur likh dein taaki hum use jaldi theek kar sakein:</div>
+      <div class="sf-chips" id="help-issue-chips">
+        <button type="button" class="sf-chip" data-val="Bug / Glitch">🐞 Bug / Glitch</button>
+        <button type="button" class="sf-chip" data-val="Driving / Control Problem">🚗 Driving / Control Kami</button>
+        <button type="button" class="sf-chip" data-val="Game Lag / Slow">🐌 Lag / Slow Game</button>
+        <button type="button" class="sf-chip" data-val="Map / Location Kami">🗺️ Map / Location Kami</button>
+        <button type="button" class="sf-chip" data-val="Sound / Voice Chat Issue">🔊 Sound / Voice Chat</button>
+      </div>
+      <textarea id="help-message-input" class="sf-textarea" maxlength="400" placeholder="Game mein kya problem ya kami aa rahi hai? Yahan likhein..."></textarea>
+      <button type="button" class="sf-submit-btn" id="submit-help-btn">✅ Problem Submit Karein</button>
+      <div id="help-status-box" class="sf-status-box"></div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div id="feedback-modal" class="sf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+    <div class="sf-modal-card">
+      <div class="sf-modal-head">
+        <h2 id="feedback-modal-title">💬 Game Feedback Dein</h2>
+        <button type="button" class="sf-close-x" id="close-feedback-modal">✕</button>
+      </div>
+      <div class="sf-sub">DARBHANGA.GAME kaisa laga aur aage aapko kya naya chahiye? Apna feedback zaroor dein:</div>
+      <div class="sf-stars" id="feedback-stars" aria-label="Rating">
+        <button type="button" class="sf-star lit" data-star="1">⭐</button>
+        <button type="button" class="sf-star lit" data-star="2">⭐</button>
+        <button type="button" class="sf-star lit" data-star="3">⭐</button>
+        <button type="button" class="sf-star lit" data-star="4">⭐</button>
+        <button type="button" class="sf-star lit" data-star="5">⭐</button>
+        <span id="feedback-star-label" style="font-size:12px;color:#fde047;font-weight:800;margin-left:4px;">5/5 Mast!</span>
+      </div>
+      <div class="sf-chips" id="feedback-tag-chips">
+        <button type="button" class="sf-chip" data-val="Naya Location Chahiye">🗺️ Naya Location Chahiye</button>
+        <button type="button" class="sf-chip" data-val="Nayi Gaadi Chahiye">🚗 Nayi Gaadi Chahiye</button>
+        <button type="button" class="sf-chip" data-val="Naya Mission Chahiye">🎮 Naya Mission Chahiye</button>
+        <button type="button" class="sf-chip" data-val="Game Mast Hai">🔥 Game Bahut Mast Hai!</button>
+      </div>
+      <textarea id="feedback-message-input" class="sf-textarea" maxlength="400" placeholder="Game kaisa laga? Aage kya naya feature ya sudhaar chahiye?"></textarea>
+      <button type="button" class="sf-submit-btn" id="submit-feedback-btn">🚀 Feedback Bhejein</button>
+      <div id="feedback-status-box" class="sf-status-box"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Taramandal & Cinema Theater Overlay -->
+  <div id="theater-overlay">
+    <canvas id="theater-canvas"></canvas>
+    <div class="theater-hud-top">
+      <div id="theater-badge" class="theater-badge">🌌 तारामंडल दरभंगा — Sky Show</div>
+      <div id="theater-timer" class="theater-timer">⏳ 5s</div>
+    </div>
+    <div id="theater-caption" class="theater-caption">अंतरिक्ष और सौरमंडल की सैर शुरू हो रही है...</div>
+    <button id="theater-exit-btn" type="button">🚪 बाहर निकलें (Exit)</button>
   </div>
 
   <!-- HUD -->
@@ -1000,8 +1208,8 @@
         { id: 'postoffice', name: 'Darbhanga Post Office (Dakghar)', short: 'Post Office', x: 24, z: -46, color: '#dc2626', icon: '📮' },
         { id: 'dmch', name: 'DMCH (Darbhanga Medical College)', short: 'DMCH Hosp', x: -18, z: 146, color: '#ef4444', icon: '🏥' },
         { id: 'tausif', name: 'Tausif Car Repair Shop', short: 'Tausif Repair', x: 64, z: 14, color: '#0284c7', icon: '🔧' },
-        { id: 'chaitapri', name: 'Guddu Chai Wala (Faizullah Khan)', short: 'Guddu Chai', x: 18, z: 12, color: '#b45309', icon: '☕' },
-        { id: 'samosatapri', name: 'Taza Samosa Center', short: 'Samosa Center', x: -18, z: -12, color: '#d97706', icon: '🥟' },
+        { id: 'chaitapri', name: 'Guddu Chai Wala (Faizullah Khan)', short: 'Guddu Chai', x: 28, z: 22, color: '#b45309', icon: '☕' },
+        { id: 'samosatapri', name: 'Taza Samosa Center', short: 'Samosa Center', x: -28, z: -22, color: '#d97706', icon: '🥟' },
         { id: 'aashiyana', name: 'Aashiyana General Store (Faizullah Khan)', short: 'Aashiyana Store', x: -48, z: 62, color: '#059669', icon: '🛒' },
         { id: 'isharepair', name: 'Isha Car Repair (Faizullah Khan)', short: 'Isha Repair', x: 64, z: 32, color: '#0ea5e9', icon: '🔧' },
         { id: 'rehanmanzil', name: 'Rehan Manzil (BMW Parked)', short: 'Rehan Manzil', x: -102, z: 108, color: '#2563eb', icon: '🏛️' },
@@ -1040,6 +1248,8 @@
         { id: 'sweets', name: 'Ravi Sweets', short: 'Ravi Sweets', x: -34, z: 22, color: '#eab308', icon: '🥟' },
         { id: 'pokhar', name: 'Harahi Pokhar', short: 'Harahi Pokhar', x: 92, z: -4, color: '#0ea5e9', icon: '🌊' },
         { id: 'taramandal', name: 'Taramandal (Darbhanga Planetarium)', short: 'Taramandal', x: -135, z: -36, color: '#38bdf8', icon: '🪐' },
+        { id: 'rajnish_cinema', name: 'Rajnish Complex Cinema (Darbhanga)', short: 'Rajnish Cinema', x: 68, z: -32, color: '#e11d48', icon: '🎬' },
+        { id: 'complex_cinema', name: 'Complex Cinema (Darbhanga)', short: 'Complex Cinema', x: -74, z: 34, color: '#9333ea', icon: '🎬' },
         { id: 'lnmu', name: 'Darbhanga Raj Palace (LNMU)', short: 'Raj Palace', x: 0, z: -176, color: '#dc2626', icon: '🏛️' },
         { id: 'raj_golambar', name: 'Maharaja Statue Chhatri (Raj Maidan)', short: 'Raj Chhatri', x: 0, z: -132, color: '#f59e0b', icon: '🗽' },
         { id: 'vidyapati', name: 'Vidyapati Chowk', short: 'Vidyapati Chk', x: 112, z: -42, color: '#8b5cf6', icon: '📍' },
@@ -1095,6 +1305,7 @@
         religion: 'Islam',
         hasGun: false,
         wanted: false,
+        npcHitCount: 0,
         inJail: false,
         inMasjid: false,
         teamActive: false,
@@ -1302,8 +1513,12 @@
 
       // ---------- Solid AABB Box Colliders (ZERO Clipping Through Buildings!) ----------
       const boxColliders = []; // { minX, maxX, minZ, maxZ }
+      const circleColliders = []; // { x, z, r }
       function addBoxCollider(cx, cz, w, d) {
         boxColliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2 });
+      }
+      function addCircleCollider(cx, cz, r) {
+        circleColliders.push({ x: cx, z: cz, r });
       }
 
       const roadMat = new THREE.MeshStandardMaterial({ map: makeAsphaltTex(), roughness: 0.88 });
@@ -1492,7 +1707,7 @@
         const terra = new THREE.MeshStandardMaterial({ color: 0x9a4838, roughness: 0.72 });
         const trimWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
         const trimGreen = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.6 });
-        const ringRoad = new THREE.Mesh(new THREE.RingGeometry(11.0, 22.0, 40), roadMat); ringRoad.rotation.x = -Math.PI / 2; ringRoad.position.y = 0.07; tg.add(ringRoad);
+        const ringRoad = new THREE.Mesh(new THREE.RingGeometry(10.8, 24.5, 48), roadMat); ringRoad.rotation.x = -Math.PI / 2; ringRoad.position.y = 0.07; tg.add(ringRoad);
         const plinth = new THREE.Mesh(new THREE.CylinderGeometry(10.8, 11.2, 0.75, 12), new THREE.MeshStandardMaterial({ color: 0xe7e5e4, roughness: 0.85 })); plinth.position.y = 0.37; tg.add(plinth);
         // Perimeter stone railing + corner planters
         const railRing = new THREE.Mesh(new THREE.TorusGeometry(10.5, 0.28, 8, 24), terra); railRing.rotation.x = Math.PI / 2; railRing.position.y = 1.05; tg.add(railRing);
@@ -1524,11 +1739,12 @@
             tg.add(flag);
           }
         }
-        // Colorful Market Umbrellas & Street Stalls around Tower Chowk Roundabout (matching photo 68501.jpg!)
+        // Colorful Market Umbrellas & Street Stalls cleanly placed on Outer Diagonal Plaza Corners (100% clear 360° Golambar road!)
         const umbCols = [0xef4444, 0x0ea5e9, 0xf59e0b, 0x10b981, 0xa855f7, 0xf43f5e];
-        for (let u = 0; u < 8; u++) {
-          const ua = (u / 8) * Math.PI * 2 + 0.25;
-          const ux = Math.cos(ua) * 12.6, uz = Math.sin(ua) * 12.6;
+        const umbAngles = [0.58, 0.96, 2.18, 2.56, 3.72, 4.10, 5.32, 5.70];
+        for (let u = 0; u < umbAngles.length; u++) {
+          const ua = umbAngles[u];
+          const ux = Math.cos(ua) * 27.5, uz = Math.sin(ua) * 27.5;
           const uPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.5, 6), new THREE.MeshStandardMaterial({ color: 0x334155 }));
           uPole.position.set(ux, 1.25, uz); tg.add(uPole);
           const uTop = new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.7, 8), new THREE.MeshStandardMaterial({ color: umbCols[u % umbCols.length] }));
@@ -1536,7 +1752,7 @@
           const uCart = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.9, 1.1), new THREE.MeshStandardMaterial({ color: 0x78350f }));
           uCart.position.set(ux, 0.55, uz); tg.add(uCart);
         }
-        scene.add(tg); addBoxCollider(0, 0, 20.5, 20.5);
+        scene.add(tg); addCircleCollider(0, 0, 10.6);
 
         // REAL DARBHANGA RAJ QILA ENTRY GATE + CRENELLATED FORT WALLS (Matching photos 68499.jpg & 68506.jpg!)
         const qg = new THREE.Group(); qg.position.set(0, 0, -102);
@@ -1957,8 +2173,8 @@
           const sbB = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.75), smat); sbB.position.set(0, 4.35, -0.08); sbB.rotation.y = Math.PI; tg.add(sbB);
           scene.add(tg); addBoxCollider(x, z, 5.4, 2.6);
         }
-        buildTapri(18, 12, 0x0284c7, '#7c2d12', '☕ गुड्डू चाय वाला', 'फैजुल्ला खान, दरभंगा • GARAM CHAI ₹10');
-        buildTapri(-18, -12, 0xdc2626, '#991b1b', '🥟 ताज़ा समोसा सेंटर', 'फैजुल्ला खान, दरभंगा • SAMOSA ₹20');
+        buildTapri(28, 22, 0x0284c7, '#7c2d12', '☕ गुड्डू चाय वाला', 'फैजुल्ला खान, दरभंगा • GARAM CHAI ₹10');
+        buildTapri(-28, -22, 0xdc2626, '#991b1b', '🥟 ताज़ा समोसा सेंटर', 'फैजुल्ला खान, दरभंगा • SAMOSA ₹20');
         // 3 Extra Chai Tapris right outside Darbhanga Station!
         buildTapri(108, 22, 0x16a34a, '#7c2d12', '☕ स्टेशन चाय टपरी 1', 'GARMA GARAM CHAI ₹10');
         buildTapri(108, 50, 0xea580c, '#991b1b', '☕ स्टेशन चाय टपरी 2', 'CHAI & BISCUIT ₹10');
@@ -2007,9 +2223,44 @@
           sb.position.set(0, 2.3, 0); th.add(sb);
           scene.add(th); addBoxCollider(x, z, 3.0, 1.8);
         }
-        buildThela(-14, 14, '#15803d', '🍎 ताज़ा फल ठेला', [0xef4444, 0xfacc15, 0x22c55e, 0xf97316, 0xef4444]);
-        buildThela(14, -14, '#db2777', '💐 फूल-माला ठेला', [0xf59e0b, 0xec4899, 0xfef08a, 0xef4444, 0xf97316]);
-        buildThela(-14, -18, '#166534', '🥦 ताज़ा सब्ज़ी ठेला', [0x16a34a, 0x84cc16, 0xdc2626, 0xa855f7, 0x22c55e]);
+        buildThela(-27, 23, '#15803d', '🍎 ताज़ा फल ठेला', [0xef4444, 0xfacc15, 0x22c55e, 0xf97316, 0xef4444]);
+        buildThela(27, -23, '#db2777', '💐 फूल-माला ठेला', [0xf59e0b, 0xec4899, 0xfef08a, 0xef4444, 0xf97316]);
+        buildThela(-30, -14, '#166534', '🥦 ताज़ा सब्ज़ी ठेला', [0x16a34a, 0x84cc16, 0xdc2626, 0xa855f7, 0x22c55e]);
+
+        // 4 Colorful Tapris cleanly placed along the OUTER sides of Raj Maidan Road (Center road 100% wide open for cars!)
+        buildTapri(-16, -114, 0x0284c7, '#7c2d12', '☕ राज मैदान चाय टपरी', 'RAJ MAIDAN GARAM CHAI ₹10');
+        buildTapri(16, -114, 0xdc2626, '#991b1b', '🥟 राज मैदान समोसा-जलेबी', 'TAZA SAMOSA & JALEBI ₹20');
+        buildTapri(-16, -124, 0x16a34a, '#14532d', '🍧 राज मैदान लस्सी कॉर्नर', 'THANDI LASSI & KULFI ₹20');
+        buildTapri(16, -124, 0xea580c, '#9a3412', '🌶️ राज मैदान चाट-गोलगप्पा', 'CHATPATAA CHAAT ₹20');
+
+        // Helper to build Grand 3D Cinema Hall Buildings!
+        function buildCinemaHall(x, z, wallCol, trimCol, signBg, l1, l2, faceDir) {
+          const cg = new THREE.Group(); cg.position.set(x, 0, z);
+          const body = new THREE.Mesh(new THREE.BoxGeometry(18, 10.5, 14), new THREE.MeshStandardMaterial({ color: wallCol, roughness: 0.6 }));
+          body.position.y = 5.25; body.castShadow = true; cg.add(body);
+          const roofTrim = new THREE.Mesh(new THREE.BoxGeometry(19, 1.1, 15), new THREE.MeshStandardMaterial({ color: trimCol, roughness: 0.4 }));
+          roofTrim.position.y = 10.8; cg.add(roofTrim);
+          const fz = faceDir === 'south' ? 7.08 : -7.08;
+          const ry = faceDir === 'south' ? 0 : Math.PI;
+          const canopy = new THREE.Mesh(new THREE.BoxGeometry(12, 0.55, 3.2), new THREE.MeshStandardMaterial({ color: trimCol }));
+          canopy.position.set(0, 4.4, faceDir === 'south' ? 8.3 : -8.3); cg.add(canopy);
+          const door = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.6, 0.2), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5 }));
+          door.position.set(0, 1.8, fz); cg.add(door);
+          const sign = new THREE.Mesh(new THREE.PlaneGeometry(16.5, 3.6), new THREE.MeshBasicMaterial({ map: makeSignTex(signBg, '#fef08a', l1, l2, '#ffffff') }));
+          sign.position.set(0, 7.6, fz + (faceDir === 'south' ? 0.08 : -0.08)); sign.rotation.y = ry; cg.add(sign);
+          // 2 Glowing Movie Poster Frames flanking entrance
+          [-6.2, 6.2].forEach((px, pi) => {
+            const pMat = new THREE.MeshBasicMaterial({ map: makeSignTex(pi === 0 ? '#7c2d12' : '#1e3a8a', '#fef08a', pi === 0 ? '🦁 SHERU 3D' : '🦸 HERO 3D', 'HOUSEFULL • NOW SHOWING', '#fde047') });
+            const poster = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4.2), pMat);
+            poster.position.set(px, 2.5, fz + (faceDir === 'south' ? 0.06 : -0.06)); poster.rotation.y = ry; cg.add(poster);
+          });
+          scene.add(cg);
+          addBoxCollider(x, z, 18.4, 14.4);
+        }
+        // 1. RAJNISH COMPLEX CINEMA (68, -32) — East Darbhanga
+        buildCinemaHall(68, -32, 0x450a0a, 0xf59e0b, '#991b1b', '🎬 रजनीश कॉम्प्लेक्स सिनेमा', 'RAJNISH COMPLEX CINEMA • 3D SHOW', 'south');
+        // 2. COMPLEX CINEMA (-74, 34) — West Darbhanga
+        buildCinemaHall(-74, 34, 0x1e1b4b, 0x38bdf8, '#312e81', '🎬 कॉम्प्लेक्स सिनेमा', 'COMPLEX CINEMA DARBHANGA • 3D MOVIE', 'south');
 
         // 1. BIBI VILAYAT MASJID (-18, 96) — Enterable Hall + White Dome + Twin Minarets + Prayer Carpet!
         const msj = new THREE.Group(); msj.position.set(-18, 0, 96);
@@ -2082,7 +2333,7 @@
 
         // 5 GIANT PROMO BILLBOARDS ("SUBSCRIBE & FOLLOW @Darbhanga.game" with YouTube + Instagram Icons!)
         const promoMat = new THREE.MeshBasicMaterial({ map: makePromoPosterTex() });
-        [[12, 18, 0], [-52, 86, 0], [92, 54, -Math.PI / 2], [-52, 138, 0], [-108, -110, Math.PI / 4]].forEach(([px, pz, ry]) => {
+        [[26, 28, -Math.PI / 4], [-52, 86, 0], [92, 54, -Math.PI / 2], [-52, 138, 0], [-108, -110, Math.PI / 4]].forEach(([px, pz, ry]) => {
           const bg = new THREE.Group(); bg.position.set(px, 0, pz); bg.rotation.y = ry;
           const pole1 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 10, 8), new THREE.MeshStandardMaterial({ color: 0x334155 })); pole1.position.set(-4.5, 5, 0); bg.add(pole1);
           const pole2 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 10, 8), new THREE.MeshStandardMaterial({ color: 0x334155 })); pole2.position.set(4.5, 5, 0); bg.add(pole2);
@@ -2764,7 +3015,7 @@
       policeOfficer.root.visible = false; scene.add(policeOfficer.root);
       const policeUnit = {
         active: false, phase: 'idle', x: 0, z: 0, ox: 0, oz: 0,
-        targetNpc: null, falseAlarm: false, hitsLeft: 0, hitCd: 0, waitTimer: 0,
+        targetNpc: null, falseAlarm: false, beatPlayer: false, hitsLeft: 0, hitCd: 0, waitTimer: 0,
         mesh: policeBuilt.mesh, sirenL: policeBuilt.sirenL, sirenR: policeBuilt.sirenR, officer: policeOfficer
       };
 
@@ -2858,7 +3109,7 @@
 
       // ---------- 4 Working 3D Traffic Lights + White-Uniform Traffic Police Officers! ----------
       const trafficLights = [];
-      [[9.5, 9.5], [-56, 9.5], [-56, 118], [54, 68]].forEach(([tx, tz]) => {
+      [[15.5, 25.5], [-56, 9.5], [-56, 118], [54, 68]].forEach(([tx, tz]) => {
         const tg = new THREE.Group(); tg.position.set(tx, 0, tz);
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 6.2, 8), new THREE.MeshStandardMaterial({ color: 0x334155 })); pole.position.y = 3.1; tg.add(pole);
         const box = new THREE.Mesh(new THREE.BoxGeometry(0.75, 2.0, 0.55), new THREE.MeshStandardMaterial({ color: 0x111827 })); box.position.y = 5.8; tg.add(box);
@@ -2960,12 +3211,17 @@
       spawnNPC(125, 32, 0x14b8a6, 'Girl (Neha)', { isFemale: true });
       spawnNPC(-32, 68, 0xe11d48, 'Girl (Sana)', { isFemale: true });
 
-      // Extra Bustling Crowds at Tower Chowk, Raj Maidan Campus, Taramandal & National Cinema!
-      [[14, 10], [-14, 10], [14, -10], [-14, -10], [8, 16], [-8, -16], [17, 2], [-17, -2]].forEach(([cx, cz], idx) => {
+      // Full Bustling Crowds at Tower Chowk Outer Plaza (keeping 360° Golambar road smooth & clear for vehicles!)
+      [[25, 16], [-25, 16], [25, -16], [-25, -16], [18, 25], [-18, -25], [26, 8], [-26, -8], [22, -22], [-22, 22], [15, 26], [-15, 26]].forEach(([cx, cz], idx) => {
         spawnNPC(cx, cz, [0x2563eb, 0xdc2626, 0x16a34a, 0xd97706, 0x7c3aed, 0xec4899][idx % 6], 'Tower Shopper ' + (idx + 1), { isFemale: idx % 3 === 0 });
       });
-      [[-10, -118], [10, -118], [-14, -142], [14, -142], [32, -148], [4, -95], [-6, -95]].forEach(([cx, cz], idx) => {
+      // Lively Crowd around Raj Maidan & its 4 Side Tapris (wide center road stays clear!)
+      [[-13, -112], [13, -112], [-13, -116], [13, -116], [-13, -122], [13, -122], [-14, -142], [14, -142], [32, -148], [11, -96], [-11, -96]].forEach(([cx, cz], idx) => {
         spawnNPC(cx, cz, [0x0ea5e9, 0xf43f5e, 0x10b981, 0xf59e0b][idx % 4], 'Raj Maidan Visitor ' + (idx + 1), { isFemale: idx % 2 === 1 });
+      });
+      // Cinema Crowds outside Rajnish Complex Cinema & Complex Cinema
+      [[64, -22], [68, -21.5], [72, -22], [-70, 44], [-74, 44.5], [-78, 44]].forEach(([cx, cz], idx) => {
+        spawnNPC(cx, cz, [0xe11d48, 0x9333ea, 0x2563eb, 0xf59e0b][idx % 4], 'Cinema Fan ' + (idx + 1), { isFemale: idx % 2 === 0 });
       });
       [[-122, -26], [-128, -22], [-142, -20], [-126, -42], [-34, -15]].forEach(([cx, cz], idx) => {
         spawnNPC(cx, cz, [0x6366f1, 0x14b8a6, 0xe11d48][idx % 3], 'Taramandal Visitor ' + (idx + 1), { isFemale: idx % 2 === 0 });
@@ -3075,12 +3331,12 @@
       [[-58, 82, 0xb45309], [16, 18, 0xd6d3d1], [-12, -124, 0x78350f], [108, 42, 0x92400e]].forEach(([ax, az, c]) => spawnDog(ax, az, c));
 
       // Chai Tapri & Samosa Tapri Shopkeepers + Bustling Customers!
-      spawnNPC(18, 10.2, 0x92400e, 'Chai Wala');
-      spawnNPC(16.2, 14.2, 0x2563eb, 'Chai Customer 1');
-      spawnNPC(19.6, 14.4, 0x16a34a, 'Chai Customer 2');
-      spawnNPC(-18, -10.2, 0xb45309, 'Samosa Wala');
-      spawnNPC(-16.2, -14.2, 0x7c3aed, 'Samosa Customer 1');
-      spawnNPC(-19.6, -14.4, 0x0f766e, 'Samosa Customer 2');
+      spawnNPC(28, 20.2, 0x92400e, 'Chai Wala');
+      spawnNPC(26.2, 24.2, 0x2563eb, 'Chai Customer 1');
+      spawnNPC(29.6, 24.4, 0x16a34a, 'Chai Customer 2');
+      spawnNPC(-28, -20.2, 0xb45309, 'Samosa Wala');
+      spawnNPC(-26.2, -24.2, 0x7c3aed, 'Samosa Customer 1');
+      spawnNPC(-29.6, -24.4, 0x0f766e, 'Samosa Customer 2');
       // Citizens & Gundas across city
       [[-18, 12, 0x4c1d95], [18, -32, 0x1e293b], [46, 22, 0x7c2d12], [68, -76, 0x064e3b], [-52, 26, 0x312e81], [12, 24, 0x0f766e], [-12, -16, 0x9333ea]].forEach(([x, z, col], i) => {
         spawnNPC(x, z, col, i < 4 ? ('Gunda #' + (i + 1)) : ('Citizen #' + i));
@@ -3463,29 +3719,35 @@
           document.getElementById('place-display').textContent = '🔒 Nagar Thana Jail';
           state.activeContext = 'jailbreak'; contextBtn.textContent = '🔓 जेल तोड़कर चुपके से भागो (JAILBREAK!)'; contextBtn.style.display = 'block';
         } else if (state.inHouse) { showToast('Pehle ghar se bahar niklo, tab Police 100 bulao!'); return; }
-        // Pick closest active hostile NPC (night thief, gunda, or car owner fighting!)
+        // If player is WANTED (e.g., hit >3 people, gun fire, red light), Police ALWAYS targets the player!
         let hostileNpc = null, bestD = 9999;
-        npcs.forEach(n => {
-          if (n.hostile && !n.injured && n.knocked <= 0) {
-            const d = Math.hypot(n.x - state.player.x, n.z - state.player.z);
-            if (d < bestD) { bestD = d; hostileNpc = n; }
-          }
-        });
+        if (!state.wanted) {
+          npcs.forEach(n => {
+            if (n.hostile && !n.injured && n.knocked <= 0) {
+              const d = Math.hypot(n.x - state.player.x, n.z - state.player.z);
+              if (d < bestD) { bestD = d; hostileNpc = n; }
+            }
+          });
+        }
         policeUnit.active = true;
         policeUnit.phase = 'arriving';
         policeUnit.targetNpc = hostileNpc;
         policeUnit.falseAlarm = !hostileNpc && !state.wanted;
-        policeUnit.hitsLeft = hostileNpc ? 3 : 1;
+        policeUnit.hitsLeft = state.wanted ? (policeUnit.beatPlayer ? 3 : 1) : (hostileNpc ? 3 : 1);
         policeUnit.hitCd = 0.25;
         policeUnit.waitTimer = 0;
         policeUnit.officer.root.visible = false;
         const spawnAng = state.camYaw + 0.5;
-        policeUnit.x = state.player.x + Math.sin(spawnAng) * 28;
-        policeUnit.z = state.player.z + Math.cos(spawnAng) * 28;
+        policeUnit.x = state.player.x + Math.sin(spawnAng) * 26;
+        policeUnit.z = state.player.z + Math.cos(spawnAng) * 26;
         policeUnit.mesh.position.set(policeUnit.x, 0, policeUnit.z);
         policeUnit.mesh.visible = true;
         SoundFX.siren();
-        if (hostileNpc) {
+        if (state.wanted) {
+          showToast(policeUnit.beatPlayer
+            ? '🚨 3 SE ZYADA AADMI THOKA! Darbhanga Police aapko maarne aa rahi hai!'
+            : '🚓 Darbhanga Police aapko pakadne aa rahi hai!');
+        } else if (hostileNpc) {
           showToast('🚓 100 Dial: Darbhanga Police seedha aapke location par gunde ko maarne aa rahi hai!');
           const m = MISSIONS[state.missionIdx];
           if (m && m.type === 'night_action') completeMission();
@@ -3708,7 +3970,14 @@
               state.money += 60;
               state.dailyStats.kills = (state.dailyStats.kills || 0) + 1;
               checkDailyMissions();
-              showToast('💥 ' + g.name + ' Dher! +₹60 (Kills: ' + state.dailyStats.kills + '/10)');
+              state.npcHitCount = (state.npcHitCount || 0) + 1;
+              if (state.npcHitCount > 3) {
+                state.wanted = true;
+                policeUnit.beatPlayer = true;
+                if (!policeUnit.active || policeUnit.phase === 'officer_return' || policeUnit.phase === 'leaving') dispatchPolice();
+              } else {
+                showToast('💥 ' + g.name + ' Dher! +₹60 (' + state.npcHitCount + '/3 — zyada maara toh Police aayegi!)');
+              }
               const m = MISSIONS[state.missionIdx];
               if (m && m.type === 'night_action' && state.isNight) completeMission();
               updateHUD();
@@ -3759,6 +4028,213 @@
       document.getElementById('btn-cam').addEventListener('click', () => {
         state.camMode = (state.camMode + 1) % 2;
         showToast(state.camMode === 0 ? '📷 Camera: Normal' : '📷 Camera: Close');
+      });
+
+      // ---------- Interactive Taramandal Sky Show & Cinema 3D Cartoon Movie Engine ----------
+      let theaterState = { active: false, mode: null, startTime: 0, minDuration: 5, rafId: null };
+      const theaterOverlayEl = document.getElementById('theater-overlay');
+      const theaterCanvasEl = document.getElementById('theater-canvas');
+      const theaterCtx = theaterCanvasEl.getContext('2d');
+      const theaterBadgeEl = document.getElementById('theater-badge');
+      const theaterTimerEl = document.getElementById('theater-timer');
+      const theaterCaptionEl = document.getElementById('theater-caption');
+      const theaterExitBtn = document.getElementById('theater-exit-btn');
+
+      function openTheaterShow(mode) {
+        if (state.activeVehicle) doToggleVehicle();
+        theaterState.active = true;
+        theaterState.mode = mode;
+        theaterState.startTime = performance.now();
+        theaterState.minDuration = 5;
+        theaterExitBtn.style.display = 'none';
+        theaterOverlayEl.classList.add('open');
+        if (mode === 'taramandal') {
+          theaterBadgeEl.textContent = '🌌 तारामंडल दरभंगा — Sky Dome Show';
+        } else if (mode === 'rajnish_cinema') {
+          theaterBadgeEl.textContent = '🎬 रजनीश कॉम्प्लेक्स सिनेमा — 3D Cartoon';
+        } else {
+          theaterBadgeEl.textContent = '🎬 कॉम्प्लेक्स सिनेमा — 3D Cartoon';
+        }
+        SoundFX.mission();
+        function drawSeats(ctx, w, h, seatCol, trimCol) {
+          // Theater floor + rows of seats + player sitting in center seat!
+          const seatTop = h * 0.76;
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, seatTop, w, h - seatTop);
+          const cols = Math.max(7, Math.floor(w / 62));
+          const sw = w / cols;
+          for (let row = 0; row < 2; row++) {
+            const ry = seatTop + row * (h * 0.11);
+            for (let c = 0; c < cols; c++) {
+              const sx = c * sw + sw * 0.12;
+              ctx.fillStyle = seatCol;
+              ctx.beginPath();
+              ctx.roundRect ? ctx.roundRect(sx, ry, sw * 0.76, h * 0.1, 8) : ctx.fillRect(sx, ry, sw * 0.76, h * 0.1);
+              ctx.fill();
+              ctx.strokeStyle = trimCol; ctx.lineWidth = 2; ctx.stroke();
+            }
+          }
+          // Player silhouette sitting in center seat looking at the screen!
+          const px = w * 0.5, py = seatTop + h * 0.08;
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath(); ctx.arc(px, py - 18, 17, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.ellipse(px, py + 16, 28, 22, 0, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('👤 Aap (Seat par baithe hain)', px, h - 10);
+        }
+
+        function renderTheater(now) {
+          if (!theaterState.active) return;
+          const w = theaterCanvasEl.width = window.innerWidth;
+          const h = theaterCanvasEl.height = window.innerHeight;
+          const t = (now - theaterState.startTime) / 1000;
+          const rem = Math.max(0, Math.ceil(theaterState.minDuration - t));
+          if (t >= theaterState.minDuration) {
+            theaterTimerEl.textContent = '✅ Show Ready — Bahar Nikal Sakte Hain';
+            theaterExitBtn.style.display = 'block';
+          } else {
+            theaterTimerEl.textContent = '⏳ ' + rem + 's baad bahar nikal sakte hain';
+          }
+
+          if (mode === 'taramandal') {
+            // Planetarium Dome Sky Show!
+            const grad = theaterCtx.createRadialGradient(w * 0.5, h * 0.36, 15, w * 0.5, h * 0.38, Math.max(w, h) * 0.65);
+            grad.addColorStop(0, '#1e1b4b'); grad.addColorStop(0.5, '#0b1120'); grad.addColorStop(1, '#020617');
+            theaterCtx.fillStyle = grad; theaterCtx.fillRect(0, 0, w, h);
+            // Curved Dome arch outline
+            theaterCtx.strokeStyle = 'rgba(56,189,248,0.45)'; theaterCtx.lineWidth = 4;
+            theaterCtx.beginPath(); theaterCtx.arc(w * 0.5, h * 0.78, Math.min(w * 0.48, h * 0.68), Math.PI, 0); theaterCtx.stroke();
+            // Twinkling Stars
+            for (let i = 0; i < 85; i++) {
+              const sx = ((i * 197.3) % w), sy = ((i * 113.7) % (h * 0.74));
+              const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 2.5 + i));
+              theaterCtx.fillStyle = 'rgba(255,255,255,' + tw.toFixed(2) + ')';
+              theaterCtx.beginPath(); theaterCtx.arc(sx, sy, (i % 3) + 0.8, 0, Math.PI * 2); theaterCtx.fill();
+            }
+            // Shooting Star
+            const ssX = ((t * 280) % (w + 200)) - 100;
+            const ssY = h * 0.14 + Math.sin(t) * 28;
+            const ssG = theaterCtx.createLinearGradient(ssX, ssY, ssX - 90, ssY - 22);
+            ssG.addColorStop(0, '#ffffff'); ssG.addColorStop(1, 'rgba(56,189,248,0)');
+            theaterCtx.strokeStyle = ssG; theaterCtx.lineWidth = 3;
+            theaterCtx.beginPath(); theaterCtx.moveTo(ssX, ssY); theaterCtx.lineTo(ssX - 90, ssY - 22); theaterCtx.stroke();
+
+            // Glowing Sun + Orbiting Planets (Earth, Mars, Saturn with Rings!)
+            const cx = w * 0.5, cy = h * 0.38;
+            const sunG = theaterCtx.createRadialGradient(cx, cy, 4, cx, cy, 42);
+            sunG.addColorStop(0, '#fef9c3'); sunG.addColorStop(0.5, '#f59e0b'); sunG.addColorStop(1, 'rgba(234,88,12,0)');
+            theaterCtx.fillStyle = sunG; theaterCtx.beginPath(); theaterCtx.arc(cx, cy, 42, 0, Math.PI * 2); theaterCtx.fill();
+
+            const planets = [
+              { r: Math.min(w, h) * 0.14, spd: 1.4, size: 12, col: '#38bdf8', name: 'Prithvi (Earth)' },
+              { r: Math.min(w, h) * 0.22, spd: 0.95, size: 10, col: '#ef4444', name: 'Mangal (Mars)' },
+              { r: Math.min(w, h) * 0.31, spd: 0.65, size: 16, col: '#fbbf24', name: 'Shani (Saturn)', ring: true }
+            ];
+            planets.forEach((p, idx) => {
+              theaterCtx.strokeStyle = 'rgba(148,163,184,0.22)'; theaterCtx.lineWidth = 1.2;
+              theaterCtx.beginPath(); theaterCtx.ellipse(cx, cy, p.r, p.r * 0.45, 0, 0, Math.PI * 2); theaterCtx.stroke();
+              const ang = t * p.spd + idx * 2.1;
+              const px = cx + Math.cos(ang) * p.r, py = cy + Math.sin(ang) * p.r * 0.45;
+              if (p.ring) {
+                theaterCtx.strokeStyle = '#fde68a'; theaterCtx.lineWidth = 3.5;
+                theaterCtx.beginPath(); theaterCtx.ellipse(px, py, p.size * 1.9, p.size * 0.65, -0.3, 0, Math.PI * 2); theaterCtx.stroke();
+              }
+              theaterCtx.fillStyle = p.col; theaterCtx.beginPath(); theaterCtx.arc(px, py, p.size, 0, Math.PI * 2); theaterCtx.fill();
+              theaterCtx.fillStyle = '#e2e8f0'; theaterCtx.font = 'bold 11px sans-serif'; theaterCtx.textAlign = 'center';
+              theaterCtx.fillText(p.name, px, py + p.size + 14);
+            });
+            const caps = [
+              '🌌 तारामंडल दरभंगा: हमारे सौरमंडल के ग्रह सूर्य के चारों ओर घूम रहे हैं!',
+              '🌍 पृथ्वी (Earth) — नीला ग्रह जहाँ जीवन है और मंगल (Mars) — लाल ग्रह!',
+              '🪐 शनि (Saturn) के सुनहरे छल्ले और आकाशगंगा (Milky Way) के लाखों तारे!'
+            ];
+            theaterCaptionEl.textContent = caps[Math.floor(t / 2.2) % caps.length];
+            drawSeats(theaterCtx, w, h, '#1e3a8a', '#38bdf8');
+          } else {
+            // Cinema Hall Big Screen Playing Animated 3D-Style Cartoon Movie (8-10s loop)!
+            theaterCtx.fillStyle = '#05070e'; theaterCtx.fillRect(0, 0, w, h);
+            const padX = Math.max(18, w * 0.07), padY = 56;
+            const sw = w - padX * 2, sh = h * 0.62;
+            // Glowing Cinema Screen Frame
+            theaterCtx.save();
+            theaterCtx.shadowColor = mode === 'rajnish_cinema' ? '#f59e0b' : '#38bdf8';
+            theaterCtx.shadowBlur = 24;
+            theaterCtx.strokeStyle = '#fef08a'; theaterCtx.lineWidth = 4;
+            theaterCtx.strokeRect(padX, padY, sw, sh);
+            theaterCtx.restore();
+
+            theaterCtx.save();
+            theaterCtx.beginPath(); theaterCtx.rect(padX, padY, sw, sh); theaterCtx.clip();
+
+            // Cartoon Sky & Rolling 3D-Shaded Hills
+            const skyG = theaterCtx.createLinearGradient(0, padY, 0, padY + sh);
+            if (mode === 'rajnish_cinema') {
+              skyG.addColorStop(0, '#38bdf8'); skyG.addColorStop(0.65, '#bae6fd'); skyG.addColorStop(1, '#4ade80');
+            } else {
+              skyG.addColorStop(0, '#1e1b4b'); skyG.addColorStop(0.55, '#4338ca'); skyG.addColorStop(1, '#0f172a');
+            }
+            theaterCtx.fillStyle = skyG; theaterCtx.fillRect(padX, padY, sw, sh);
+
+            // Moving Clouds
+            for (let c = 0; c < 4; c++) {
+              const cx = padX + (((t * 45 + c * (sw * 0.3)) % (sw + 100)) - 50);
+              const cy = padY + 34 + (c % 2) * 28;
+              theaterCtx.fillStyle = 'rgba(255,255,255,0.85)';
+              theaterCtx.beginPath(); theaterCtx.arc(cx, cy, 18, 0, Math.PI * 2); theaterCtx.arc(cx + 18, cy - 6, 22, 0, Math.PI * 2); theaterCtx.arc(cx + 38, cy, 16, 0, Math.PI * 2); theaterCtx.fill();
+            }
+            // Ground
+            theaterCtx.fillStyle = mode === 'rajnish_cinema' ? '#16a34a' : '#334155';
+            theaterCtx.fillRect(padX, padY + sh * 0.72, sw, sh * 0.28);
+
+            // Animated 3D-Shaded Cartoon Character 1 (Sheru Lion / Super Hero)
+            const c1x = padX + sw * 0.25 + Math.sin(t * 2.2) * (sw * 0.14);
+            const c1y = padY + sh * 0.66 - Math.abs(Math.sin(t * 5.2)) * 42;
+            const g1 = theaterCtx.createRadialGradient(c1x - 8, c1y - 10, 4, c1x, c1y, 30);
+            g1.addColorStop(0, mode === 'rajnish_cinema' ? '#fde047' : '#f87171');
+            g1.addColorStop(1, mode === 'rajnish_cinema' ? '#d97706' : '#b91c1c');
+            theaterCtx.fillStyle = g1; theaterCtx.beginPath(); theaterCtx.arc(c1x, c1y, 28, 0, Math.PI * 2); theaterCtx.fill();
+            // Cartoon Eyes & Smile
+            theaterCtx.fillStyle = '#fff'; theaterCtx.beginPath(); theaterCtx.arc(c1x - 9, c1y - 6, 6, 0, Math.PI * 2); theaterCtx.arc(c1x + 9, c1y - 6, 6, 0, Math.PI * 2); theaterCtx.fill();
+            theaterCtx.fillStyle = '#0f172a'; theaterCtx.beginPath(); theaterCtx.arc(c1x - 7, c1y - 6, 3, 0, Math.PI * 2); theaterCtx.arc(c1x + 11, c1y - 6, 3, 0, Math.PI * 2); theaterCtx.fill();
+            theaterCtx.strokeStyle = '#0f172a'; theaterCtx.lineWidth = 3; theaterCtx.beginPath(); theaterCtx.arc(c1x, c1y + 4, 10, 0.2, Math.PI - 0.2); theaterCtx.stroke();
+
+            // Animated 3D-Shaded Cartoon Character 2 (Bhalu / Cartoon Villain)
+            const c2x = padX + sw * 0.72 + Math.cos(t * 2.5) * (sw * 0.12);
+            const c2y = padY + sh * 0.66 - Math.abs(Math.cos(t * 4.6)) * 34;
+            const g2 = theaterCtx.createRadialGradient(c2x - 8, c2y - 10, 4, c2x, c2y, 28);
+            g2.addColorStop(0, mode === 'rajnish_cinema' ? '#a16207' : '#a855f7');
+            g2.addColorStop(1, mode === 'rajnish_cinema' ? '#451a03' : '#581c87');
+            theaterCtx.fillStyle = g2; theaterCtx.beginPath(); theaterCtx.arc(c2x, c2y, 26, 0, Math.PI * 2); theaterCtx.fill();
+            theaterCtx.fillStyle = '#fff'; theaterCtx.beginPath(); theaterCtx.arc(c2x - 8, c2y - 6, 5.5, 0, Math.PI * 2); theaterCtx.arc(c2x + 8, c2y - 6, 5.5, 0, Math.PI * 2); theaterCtx.fill();
+            theaterCtx.fillStyle = '#0f172a'; theaterCtx.beginPath(); theaterCtx.arc(c2x - 9, c2y - 6, 2.8, 0, Math.PI * 2); theaterCtx.arc(c2x + 7, c2y - 6, 2.8, 0, Math.PI * 2); theaterCtx.fill();
+
+            // Glowing Bouncing Golden Ring / Star between them
+            const rx = (c1x + c2x) * 0.5, ry = padY + sh * 0.36 + Math.sin(t * 4) * 18;
+            theaterCtx.strokeStyle = '#facc15'; theaterCtx.lineWidth = 5;
+            theaterCtx.beginPath(); theaterCtx.arc(rx, ry, 16 + Math.sin(t * 6) * 3, 0, Math.PI * 2); theaterCtx.stroke();
+            theaterCtx.fillStyle = '#fef08a'; theaterCtx.font = 'bold 15px sans-serif'; theaterCtx.textAlign = 'center';
+            theaterCtx.fillText(mode === 'rajnish_cinema' ? '✨ JUNGLE 3D ADVENTURE ✨' : '⚡ SUPER DARBHANGA 3D ⚡', padX + sw * 0.5, padY + 26);
+
+            theaterCtx.restore();
+            const mCaps = mode === 'rajnish_cinema'
+              ? ['🦁 शेरू: "भालू जल्दी आओ, जादुई रिंग मिल गई!"', '🐻 भालू: "वाह शेरू! ज़बरदस्त 3D एक्शन चल रहा है!"', '🎬 रजनीश कॉम्प्लेक्स सिनेमा — 3D कार्टून मूवी का मज़ा लें!']
+              : ['🦸 सुपर हीरो: "दरभंगा को बचाने का वक्त आ गया!"', '💥 धमाकेदार 3D कार्टून एक्शन — कॉम्प्लेक्स सिनेमा में हाउसफुल!', '🍿 पॉपकॉर्न के साथ 3D मूवी एन्जॉय करें!'];
+            theaterCaptionEl.textContent = mCaps[Math.floor(t / 2.6) % mCaps.length];
+            drawSeats(theaterCtx, w, h, '#991b1b', '#f87171');
+          }
+          theaterState.rafId = requestAnimationFrame(renderTheater);
+        }
+        theaterState.rafId = requestAnimationFrame(renderTheater);
+      }
+
+      theaterExitBtn.addEventListener('click', () => {
+        theaterState.active = false;
+        if (theaterState.rafId) cancelAnimationFrame(theaterState.rafId);
+        theaterOverlayEl.classList.remove('open');
+        state.hp = Math.min(100, state.hp + 15);
+        updateHUD();
+        showToast('🚪 शो देखकर बाहर आ गए! (+15 HP Fresh Feel!)');
       });
 
       contextBtn.addEventListener('click', () => {
@@ -3896,6 +4372,12 @@
           state.flightActive = true; state.flightTimer = 0;
           SoundFX.mission();
           showToast('✈️ दरभंगा एयरपोर्ट से फ़्लाइट टेक-ऑफ़! ऊपर से पूरा दरभंगा देखो!');
+        } else if (state.activeContext === 'taramandal_show') {
+          openTheaterShow('taramandal');
+        } else if (state.activeContext === 'rajnish_cinema') {
+          openTheaterShow('rajnish_cinema');
+        } else if (state.activeContext === 'complex_cinema') {
+          openTheaterShow('complex_cinema');
         } else if (state.activeContext === 'cloth_shop') {
           clothesModal.classList.add('open');
         }
@@ -4048,6 +4530,19 @@
             }
           }
         }
+        for (let i = 0; i < circleColliders.length; i++) {
+          const c = circleColliders[i];
+          const dx = obj.x - c.x, dz = obj.z - c.z;
+          const minR = c.r + radius;
+          const distSq = dx * dx + dz * dz;
+          if (distSq < minR * minR) {
+            hit = true;
+            const dist = Math.sqrt(distSq) || 0.001;
+            const push = minR - dist;
+            obj.x += (dx / dist) * push;
+            obj.z += (dz / dist) * push;
+          }
+        }
         return hit;
       }
 
@@ -4181,15 +4676,29 @@
             }
           });
 
-          // Real Accident with NPCs! (Triggers Crowd Gathering + Reel Recording + Al-Hilal Ambulance!)
-          if (Math.abs(v.speed) > 5.5) {
+          // Real Accident with NPCs! (>3 logon ko thokne par Darbhanga Police aakar maaregi!)
+          if (Math.abs(v.speed) > 3.5) {
             npcs.forEach((g) => {
               if (g.injured || g.knocked > 0) return;
               const d = Math.hypot(g.x - v.x, g.z - v.z);
-              if (d < 2.6) {
+              if (d < 2.8) {
                 g.injured = true; g.hostile = false;
                 SoundFX.crash(); state.screenShake = 0.4;
-                showToast('🚨 ACCIDENT! Log jama ho kar Reel bana rahe hain — kisi ne Al-Hilal Ambulance bula li!');
+                state.npcHitCount = (state.npcHitCount || 0) + 1;
+                if (state.npcHitCount > 3) {
+                  state.wanted = true;
+                  policeUnit.beatPlayer = true;
+                  if (!policeUnit.active || policeUnit.phase === 'officer_return' || policeUnit.phase === 'leaving') {
+                    dispatchPolice();
+                  } else {
+                    policeUnit.targetNpc = null;
+                    policeUnit.falseAlarm = false;
+                    policeUnit.hitsLeft = Math.max(policeUnit.hitsLeft, 3);
+                    showToast('🚨 3 SE ZYADA AADMI THOKA! Darbhanga Police aapko maarne aa rahi hai!');
+                  }
+                } else {
+                  showToast('🚨 ACCIDENT! (' + state.npcHitCount + '/3) 3 se zyada logon ko thoka toh Police aakar maaregi!');
+                }
                 // Gather nearby NPCs around the injured person (some recording Reels!)
                 let reelCount = 0;
                 npcs.forEach((other) => {
@@ -4398,7 +4907,7 @@
           if (v.roadS < minS) v.roadS = 135;
 
           // Smooth circular curve around Darbhanga Tower Chowk Roundabout (0, 0) instead of clipping straight through!
-          const R_ROUND = 16.8;
+          const R_ROUND = 17.6;
           if (Math.abs(v.fixedCoord) < 10 && Math.abs(v.roadS) < R_ROUND) {
             const side = v.fixedCoord >= 0 ? 1 : -1;
             const arc = Math.sqrt(Math.max(0, R_ROUND * R_ROUND - v.roadS * v.roadS));
@@ -4479,13 +4988,14 @@
           policeUnit.sirenR.material.color.setHex(flashOn ? 0x001144 : 0x3b82f6);
           const off = policeUnit.officer;
           if (policeUnit.phase === 'arriving') {
-            const tx = (!policeUnit.falseAlarm && policeUnit.targetNpc) ? policeUnit.targetNpc.x : state.player.x;
-            const tz = (!policeUnit.falseAlarm && policeUnit.targetNpc) ? policeUnit.targetNpc.z : state.player.z;
+            const tx = (!policeUnit.falseAlarm && !state.wanted && policeUnit.targetNpc) ? policeUnit.targetNpc.x : state.player.x;
+            const tz = (!policeUnit.falseAlarm && !state.wanted && policeUnit.targetNpc) ? policeUnit.targetNpc.z : state.player.z;
             const dx = tx - policeUnit.x, dz = tz - policeUnit.z, d = Math.hypot(dx, dz);
             policeUnit.mesh.rotation.y = Math.atan2(-dx, -dz);
-            if (d > 5.8) {
-              policeUnit.x += (dx / d) * 20 * dt;
-              policeUnit.z += (dz / d) * 20 * dt;
+            const jeepSpeed = state.wanted ? 27 : 20;
+            if (d > 6.2) {
+              policeUnit.x += (dx / d) * jeepSpeed * dt;
+              policeUnit.z += (dz / d) * jeepSpeed * dt;
             } else {
               // Police Officer steps out of Jeep with Lathi!
               policeUnit.phase = 'officer_action';
@@ -4493,38 +5003,54 @@
               policeUnit.oz = policeUnit.z + 1.5;
               off.root.position.set(policeUnit.ox, 0, policeUnit.oz);
               off.root.visible = true;
-              showToast(policeUnit.falseAlarm
-                ? '👮 Darbhanga Police bahar nikli: "Yahan toh kuch nahi ho raha! Ruko tum!"'
-                : '👮 Darbhanga Police lathi lekar bahar nikli — gunde ki pitai shuru!');
+              showToast(state.wanted
+                ? '👮 Darbhanga Police lathi lekar utar gayi — "Ruk! Ab teri pitai pakki hai!"'
+                : (policeUnit.falseAlarm
+                  ? '👮 Darbhanga Police bahar nikli: "Yahan toh kuch nahi ho raha! Ruko tum!"'
+                  : '👮 Darbhanga Police lathi lekar bahar nikli — gunde ki pitai shuru!'));
             }
           } else if (policeUnit.phase === 'officer_action') {
-            const tx = (!policeUnit.falseAlarm && policeUnit.targetNpc) ? policeUnit.targetNpc.x : state.player.x;
-            const tz = (!policeUnit.falseAlarm && policeUnit.targetNpc) ? policeUnit.targetNpc.z : state.player.z;
+            const tx = (!policeUnit.falseAlarm && !state.wanted && policeUnit.targetNpc) ? policeUnit.targetNpc.x : state.player.x;
+            const tz = (!policeUnit.falseAlarm && !state.wanted && policeUnit.targetNpc) ? policeUnit.targetNpc.z : state.player.z;
             const dx = tx - policeUnit.ox, dz = tz - policeUnit.oz, d = Math.hypot(dx, dz);
             off.root.rotation.y = Math.atan2(dx, dz);
-            if (d > 2.2) {
-              policeUnit.ox += (dx / d) * 6.5 * dt;
-              policeUnit.oz += (dz / d) * 6.5 * dt;
+            // If wanted player drives/runs far away, Police hops back in Jeep to chase!
+            if (state.wanted && d > 18) {
+              off.root.visible = false;
+              policeUnit.phase = 'arriving';
+            } else if (d > 2.6) {
+              const runSpd = state.wanted ? 10.5 : 6.5;
+              policeUnit.ox += (dx / d) * runSpd * dt;
+              policeUnit.oz += (dz / d) * runSpd * dt;
               const wt = now * 0.012;
               off.leftLeg.hip.rotation.x = Math.sin(wt) * 0.65;
               off.rightLeg.hip.rotation.x = -Math.sin(wt) * 0.65;
               off.rightArm.shoulder.rotation.x = -0.6;
             } else {
+              if (state.wanted && state.activeVehicle) doToggleVehicle();
               policeUnit.hitCd -= dt;
               off.rightArm.shoulder.rotation.x = policeUnit.hitCd < 0.25 ? -1.9 : -0.7;
               if (policeUnit.hitCd <= 0) {
-                policeUnit.hitCd = 0.55;
+                policeUnit.hitCd = 0.6;
                 policeUnit.hitsLeft--;
                 SoundFX.kick();
                 if (state.wanted) {
-                  // ARREST WANTED PLAYER -> PUT IN DARBHANGA NAGAR THANA JAIL CELL!
-                  state.wanted = false; state.inJail = true; state.inHouse = false;
-                  state.jailTimer = 30.0; state.jailGateOpen = false;
-                  if (state.activeVehicle) doToggleVehicle();
-                  state.player.x = -24; state.player.z = 320;
-                  policeUnit.phase = 'officer_return'; policeUnit.waitTimer = 0.6;
-                  SoundFX.siren();
-                  showToast('🔒 ARRESTED! 30 सेकंड में जेल का गेट अपने आप खुल जाएगा (या नीचे JAILBREAK दबाएं)!');
+                  if (policeUnit.beatPlayer && policeUnit.hitsLeft > 0) {
+                    // Beat the player with Lathi Charge first!
+                    state.player.pushVx = (dx / (d || 1)) * 9;
+                    state.player.pushVz = (dz / (d || 1)) * 9;
+                    applyPlayerDamage(18, '👮 Police Lathi Charge! "3 se zyada aadmi thoka tune! Le maar!" (-18 HP)');
+                  } else {
+                    // Final hit -> ARREST WANTED PLAYER -> PUT IN DARBHANGA NAGAR THANA JAIL CELL!
+                    state.wanted = false; state.npcHitCount = 0; policeUnit.beatPlayer = false;
+                    state.inJail = true; state.inHouse = false;
+                    state.jailTimer = 30.0; state.jailGateOpen = false;
+                    if (state.activeVehicle) doToggleVehicle();
+                    state.player.x = -24; state.player.z = 320;
+                    policeUnit.phase = 'officer_return'; policeUnit.waitTimer = 0.6;
+                    SoundFX.siren();
+                    showToast('🔒 Pitai ke baad ARRESTED! 30 सेकंड में जेल का गेट अपने आप खुल जाएगा (या नीचे JAILBREAK दबाएं)!');
+                  }
                 } else if (policeUnit.falseAlarm) {
                   // Scold & lathi whack the player for false 100 call!
                   state.player.pushVx = (dx / (d || 1)) * 10;
@@ -4739,9 +5265,9 @@
             state.activeContext = 'taha'; contextBtn.textContent = '🍗 ताहा चिकन पन्नी खरीदो (₹40 • घर ले जाकर पकाओ)'; contextBtn.style.display = 'block';
           } else if (Math.hypot(state.player.x - (-28), state.player.z - 22) < 13) {
             state.activeContext = 'sweets'; contextBtn.textContent = '🥟 Ravi Sweets Samosa (₹20 • Full HP)'; contextBtn.style.display = 'block';
-          } else if (Math.hypot(state.player.x - 18, state.player.z - 12) < 9.5 || Math.hypot(state.player.x - 120, state.player.z - 28) < 10) {
+          } else if (Math.hypot(state.player.x - 28, state.player.z - 22) < 9.5 || Math.hypot(state.player.x - 120, state.player.z - 28) < 10 || Math.hypot(state.player.x - (-16), state.player.z - (-114)) < 9 || Math.hypot(state.player.x - (-16), state.player.z - (-124)) < 9) {
             state.activeContext = 'chai'; contextBtn.textContent = '☕ चाय का कप खरीदो और पियो (₹10 • +30% HP)'; contextBtn.style.display = 'block';
-          } else if (Math.hypot(state.player.x - (-18), state.player.z - (-12)) < 9.5) {
+          } else if (Math.hypot(state.player.x - (-28), state.player.z - (-22)) < 9.5 || Math.hypot(state.player.x - 16, state.player.z - (-114)) < 9 || Math.hypot(state.player.x - 16, state.player.z - (-124)) < 9) {
             state.activeContext = 'samosa_tapri'; contextBtn.textContent = '🥟 समोसा खरीदो — Tapri (₹20 • +40 HP)'; contextBtn.style.display = 'block';
           } else if (Math.hypot(state.player.x - 18, state.player.z - 112) < 12) {
             state.activeContext = 'taha_sweets'; contextBtn.textContent = '🍬 Taha Sweets मिठाई (₹30 • Full HP)'; contextBtn.style.display = 'block';
@@ -4763,6 +5289,12 @@
             state.activeContext = 'church_prayer'; contextBtn.textContent = '⛪ चर्च में प्रार्थना करें (Start Prayer)'; contextBtn.style.display = 'block';
           } else if (!state.flightActive && Math.hypot(state.player.x - (-135), state.player.z - (-135)) < 26) {
             state.activeContext = 'airport_flight'; contextBtn.textContent = '✈️ एयरपोर्ट से फ़्लाइट उड़ान भरें (Sky Tour)'; contextBtn.style.display = 'block';
+          } else if (!theaterState.active && Math.hypot(state.player.x - (-135), state.player.z - (-36)) < 28) {
+            state.activeContext = 'taramandal_show'; contextBtn.textContent = '🌌 तारामंडल के अंदर जाएं (Sky Theater देखें)'; contextBtn.style.display = 'block';
+          } else if (!theaterState.active && Math.hypot(state.player.x - 68, state.player.z - (-22)) < 15) {
+            state.activeContext = 'rajnish_cinema'; contextBtn.textContent = '🎬 रजनीश कॉम्प्लेक्स अंदर जाएं (3D Movie देखें)'; contextBtn.style.display = 'block';
+          } else if (!theaterState.active && Math.hypot(state.player.x - (-74), state.player.z - 44) < 15) {
+            state.activeContext = 'complex_cinema'; contextBtn.textContent = '🎬 कॉम्प्लेक्स सिनेमा अंदर जाएं (3D Movie देखें)'; contextBtn.style.display = 'block';
           } else if (Math.hypot(state.player.x - (-16), state.player.z - 38) < 11) {
             state.activeContext = 'cloth_shop'; contextBtn.textContent = '👕 दरभंगा क्लॉथ शॉप (कपड़े बदलें)'; contextBtn.style.display = 'block';
           } else { state.activeContext = null; contextBtn.style.display = 'none'; }
@@ -5126,6 +5658,137 @@
       window.addEventListener('resize', onResize);
       window.addEventListener('orientationchange', () => setTimeout(syncLayoutForViewport, 150));
 
+      // ---------- Start Screen Help & Feedback Modal Logic ----------
+      (function initHelpAndFeedback() {
+        const helpModal = document.getElementById('help-modal');
+        const fbModal = document.getElementById('feedback-modal');
+        const helpStatus = document.getElementById('help-status-box');
+        const fbStatus = document.getElementById('feedback-status-box');
+        let fbRating = 5;
+        const ratingLabels = { 1: '1/5 Sudhaar Chahiye', 2: '2/5 Theek-Thak', 3: '3/5 Accha Hai', 4: '4/5 Bahut Accha!', 5: '5/5 Mast!' };
+
+        function setupToggleChips(containerId) {
+          const box = document.getElementById(containerId);
+          if (!box) return;
+          box.querySelectorAll('.sf-chip').forEach(btn => {
+            btn.addEventListener('click', () => btn.classList.toggle('active'));
+          });
+        }
+        setupToggleChips('help-issue-chips');
+        setupToggleChips('feedback-tag-chips');
+
+        document.querySelectorAll('#feedback-stars .sf-star').forEach(starBtn => {
+          starBtn.addEventListener('click', () => {
+            fbRating = Number(starBtn.dataset.star) || 5;
+            document.querySelectorAll('#feedback-stars .sf-star').forEach(s => {
+              s.classList.toggle('lit', Number(s.dataset.star) <= fbRating);
+            });
+            const lbl = document.getElementById('feedback-star-label');
+            if (lbl) lbl.textContent = ratingLabels[fbRating] || (fbRating + '/5');
+          });
+        });
+
+        document.getElementById('open-help-btn').addEventListener('click', () => {
+          helpStatus.style.display = 'none';
+          helpModal.classList.add('open');
+        });
+        document.getElementById('close-help-modal').addEventListener('click', () => helpModal.classList.remove('open'));
+        helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.remove('open'); });
+
+        document.getElementById('open-feedback-btn').addEventListener('click', () => {
+          fbStatus.style.display = 'none';
+          fbModal.classList.add('open');
+        });
+        document.getElementById('close-feedback-modal').addEventListener('click', () => fbModal.classList.remove('open'));
+        fbModal.addEventListener('click', (e) => { if (e.target === fbModal) fbModal.classList.remove('open'); });
+
+        function saveEntry(key, entry) {
+          try {
+            const arr = JSON.parse(localStorage.getItem(key) || '[]');
+            arr.push(entry);
+            localStorage.setItem(key, JSON.stringify(arr.slice(-30)));
+          } catch (e) {}
+        }
+
+        function copyTextSafe(txt) {
+          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); } catch (e) {}
+        }
+
+        const DEV_FORMSUBMIT_URL = 'https://formsubmit.co/ajax/fruitversehindi@gmail.com';
+        async function sendToDevEmail(payload) {
+          try {
+            const res = await fetch(DEV_FORMSUBMIT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(Object.assign({ _captcha: 'false', _template: 'table' }, payload))
+            });
+            return res.ok;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        document.getElementById('submit-help-btn').addEventListener('click', async () => {
+          const btn = document.getElementById('submit-help-btn');
+          const issues = Array.from(document.querySelectorAll('#help-issue-chips .sf-chip.active')).map(b => b.dataset.val);
+          const msg = (document.getElementById('help-message-input').value || '').trim();
+          const playerName = (document.getElementById('player-name-input').value || 'Player').trim();
+          if (!issues.length && !msg) {
+            helpStatus.style.display = 'block';
+            helpStatus.innerHTML = '⚠️ Pehle koi ek problem option chunein ya niche likhein!';
+            return;
+          }
+          btn.disabled = true; btn.textContent = '⏳ Bhej raha hai...';
+          const summary = '[HELP REPORT - DARBHANGA.GAME] Name: ' + playerName + ' | Issues: ' + (issues.join(', ') || 'General') + ' | Details: ' + (msg || '-');
+          if (typeof gtag === 'function') {
+            gtag('event', 'player_help_report', { issue_type: issues.join(', ') || 'General', message: msg.slice(0, 100), player_name: playerName });
+          }
+          saveEntry('darbhanga_help_reports', { time: new Date().toISOString(), playerName, issues, msg });
+          copyTextSafe(summary);
+          await sendToDevEmail({
+            _subject: '❓ DARBHANGA.GAME Help Report — ' + playerName,
+            Report_Type: 'HELP / PROBLEM REPORT',
+            Player_Name: playerName,
+            Selected_Problems: issues.join(', ') || 'General',
+            Player_Message: msg || '(No extra text)',
+            Time: new Date().toLocaleString('en-IN')
+          });
+          btn.disabled = false; btn.textContent = '✅ Problem Submit Karein';
+          document.getElementById('help-message-input').value = '';
+          document.querySelectorAll('#help-issue-chips .sf-chip.active').forEach(b => b.classList.remove('active'));
+          helpStatus.style.display = 'block';
+          helpStatus.innerHTML = '✅ <strong>Shukriya!</strong> Aapki problem report seedha <strong>@Darbhanga.game</strong> team ko bhej di gayi hai!<br><a class="sf-dm-btn" href="https://www.instagram.com/darbhanga.game/" target="_blank" rel="noopener">📩 Instagram @Darbhanga.game par bhi DM karein</a>';
+        });
+
+        document.getElementById('submit-feedback-btn').addEventListener('click', async () => {
+          const btn = document.getElementById('submit-feedback-btn');
+          const tags = Array.from(document.querySelectorAll('#feedback-tag-chips .sf-chip.active')).map(b => b.dataset.val);
+          const msg = (document.getElementById('feedback-message-input').value || '').trim();
+          const playerName = (document.getElementById('player-name-input').value || 'Player').trim();
+          btn.disabled = true; btn.textContent = '⏳ Bhej raha hai...';
+          const summary = '[FEEDBACK - DARBHANGA.GAME] Name: ' + playerName + ' | Rating: ' + fbRating + '/5 | Tags: ' + (tags.join(', ') || '-') + ' | Note: ' + (msg || '-');
+          if (typeof gtag === 'function') {
+            gtag('event', 'player_feedback', { rating: fbRating, tags: tags.join(', ') || 'None', message: msg.slice(0, 100), player_name: playerName });
+          }
+          saveEntry('darbhanga_feedbacks', { time: new Date().toISOString(), playerName, rating: fbRating, tags, msg });
+          copyTextSafe(summary);
+          await sendToDevEmail({
+            _subject: '💬 DARBHANGA.GAME Feedback (' + fbRating + '⭐) — ' + playerName,
+            Report_Type: 'PLAYER FEEDBACK',
+            Player_Name: playerName,
+            Star_Rating: fbRating + ' / 5 ⭐',
+            Selected_Tags: tags.join(', ') || 'None',
+            Player_Message: msg || '(No extra text)',
+            Time: new Date().toLocaleString('en-IN')
+          });
+          btn.disabled = false; btn.textContent = '🚀 Feedback Bhejein';
+          document.getElementById('feedback-message-input').value = '';
+          document.querySelectorAll('#feedback-tag-chips .sf-chip.active').forEach(b => b.classList.remove('active'));
+          fbStatus.style.display = 'block';
+          fbStatus.innerHTML = '✅ <strong>Shukriya!</strong> Aapka ' + fbRating + '⭐ feedback seedha <strong>@Darbhanga.game</strong> team ko mil gaya hai!<br><a class="sf-dm-btn" href="https://www.instagram.com/darbhanga.game/" target="_blank" rel="noopener">📩 Instagram @Darbhanga.game par bhi DM karein</a>';
+        });
+      })();
+
       document.getElementById('play-btn').addEventListener('click', () => {
         SoundFX.init(); SoundFX.mission(); state.started = true;
         const rawName = (document.getElementById('player-name-input').value || '').trim();
@@ -5152,4 +5815,4 @@
   </script>
 </body>
 </html>
-
+```
